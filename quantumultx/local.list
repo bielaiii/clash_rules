@@ -1,0 +1,3 @@
+# Quantumult X 自定义分流。每行一条规则，策略名须与手机配置一致。
+# 添加首条实际规则后可删除此占位行。
+host, qx-placeholder.invalid, direct

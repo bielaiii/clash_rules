@@ -64,25 +64,3 @@ python3 scripts/update_remote_rules.py
 ```
 
 规则在线使用仍由 `RULES_BASE_URL` 直接拉取；`rules/remote/` 只是镜像目录。
-
-## Quantumult X
-
-[QuantumultX.conf](./quantumultx/QuantumultX.conf) 用于首次配置，包含 DNS、策略组、公共分流和自有分流入口，不含机场订阅、证书、重写和任务。请将订阅和证书保存在手机上。整份导入会覆盖现有配置。
-
-已有配置只需把下面这条规则放在现有 `[filter_remote]` 开头。已经有同一地址就无需重复添加。保留手机上的其他配置。
-
-```ini
-https://raw.githubusercontent.com/bielaiii/clash_rules/main/quantumultx/local.list, tag=自有分流, update-interval=86400, opt-parser=false, enabled=true
-```
-
-日常直接编辑 [quantumultx/local.list](./quantumultx/local.list)，按 Quantumult X 格式每行写一条规则，并推送到 `main`。此文件独立维护，不经过 Clash 规则转换或 GitHub Actions 生成。初始列表只含保留域名 `.invalid` 下的占位规则，新增实际规则后可删除它。
-
-```ini
-host, login.example.com, direct
-host-suffix, example.org, 全球加速
-host, ads.example.net, reject
-```
-
-规则中的策略名必须与手机上的策略组一致。文件公开可读，请勿写入订阅地址、凭据或私有域名。手机每 24 小时检查一次“自有分流”，也可以手动刷新。此仓库不会自动覆盖手机上的主配置，第三方分流仍按各自来源更新。
-
-模板中的 YouTube 首选“YouTube优选”，从香港、台湾、日本和新加坡节点中按需测延迟，间隔 30 分钟，容差 80 毫秒。Google 默认跟随全球加速。要调整 `[general]`、`[dns]` 或 `[policy]`，请先备份再手动合并。私有配置 `dist/quantumultx.private.conf` 仅限本机使用。
